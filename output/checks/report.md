@@ -1,6 +1,6 @@
 # Check report
 
-Generated 2026-11-04 12:03
+Generated 2026-12-17 20:59
 
 | step | PASS | WARN |
 |---|---|---|
@@ -23,6 +23,7 @@ Generated 2026-11-04 12:03
 | 06_zip_alloc | 15 | 0 |
 | 07_outputs | 16 | 0 |
 | 07b_story_preview | 5 | 0 |
+| 07c_story_pdf | 20 | 0 |
 
 ## Not passing
 

@@ -1,0 +1,52 @@
+/* Static PDF layout. Used only by src/07c_story_pdf.py, which adds it to a copy of the built article
+   (output/story/print.html); the interactive article never loads it. Each scrolly shows its key chart state(s), drawn
+   once; step cards become paragraphs; compact type and chart heights keep the PDF under 10 pages. */
+@page { size: Letter; margin: 0.45in 0.6in 0.5in; }
+html[data-print] { --step-1: 0.68rem; --step0: 0.8rem; --step1: 1.1rem; }
+html[data-print] body { width: 7.3in; margin: 0 auto; padding: 0 !important; background: #fff; line-height: 1.35; }
+html[data-print] .col, html[data-print] .wide { max-width: none; }
+html[data-print] .toc, html[data-print] .toc-btn, html[data-print] .no-print, html[data-print] details.table,
+html[data-print] .seg, html[data-print] .g-hint, html[data-print] .tip { display: none !important; }
+html[data-print] header.hero { padding-block: 0 0.4rem; gap: 0.45rem; }
+html[data-print] h1 { font-size: 1.6rem; }
+html[data-print] .dek { font-size: 0.98rem; }
+html[data-print] .prose p { margin-bottom: 0.55rem; orphans: 3; widows: 3; }
+html[data-print] .prose p.callout { margin: 0.8rem 0; font-size: 1.05em; }
+html[data-print] ul.rules { margin-bottom: 0.55rem; }
+html[data-print] ul.rules li { margin-bottom: 0.25rem; }
+html[data-print] .range-box { margin-block: 0.8rem 0.6rem; break-inside: avoid; }
+html[data-print] .range { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: 0.6rem 0.3rem; }
+html[data-print] .range > div + div { padding-left: 0.9rem; border-left: 1px solid var(--rule); border-top: 0; }
+html[data-print] .range .val { font-size: 1.45rem; }
+html[data-print] .bignums { margin-block: 0.7rem 0.3rem; break-inside: avoid; }
+html[data-print] .bignums .lab { min-height: 0; }
+html[data-print] .bignums .val { font-size: 1.6rem; }
+html[data-print] h2 { break-after: avoid; margin: 1.1rem 0 0.5rem; }
+html[data-print] h2.section-break { margin-top: 1.4rem; padding-top: 0.6rem; border-top-width: 2px; }
+html[data-print] .scrolly { display: block; margin: 0.6rem 0 0.4rem; }
+html[data-print] .print-figs { display: flex; gap: 0.3in; margin-bottom: 0.6rem; }
+html[data-print] .graphic { margin: 0; position: static; display: flex; height: auto; min-height: 0; width: 100%; flex: 1 1 0; order: 0; z-index: auto; gap: 0.3rem; break-inside: avoid; }
+html[data-print] .graphic > .g-box { flex: none; }
+html[data-print] .g-title { font-size: 0.85rem; }
+html[data-print] .g-foot { font-size: 0.62rem; }
+html[data-print] .g-box { height: 2.3in; }
+html[data-print] #ppl-scrolly .g-box { height: 2.3in; }
+html[data-print] #map-scrolly .g-box { height: 3.0in; }
+html[data-print] .money-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3in; }
+html[data-print] #money-fig { display: none; } /* money stays in the text; the bar chart is web-only to keep the PDF short */
+html[data-print] .money-box { height: 2.0in; }
+html[data-print] .money-box .lbl-mid { font-size: 10.5px; }
+html[data-print] .static-fig { margin-block: 0.6rem 0.4rem; break-inside: avoid; }
+html[data-print] .ppl-legend { min-height: 0; font-size: 0.68rem; }
+html[data-print] .steps { display: block; padding: 0; margin: 0; gap: 0; position: static; }
+html[data-print] .step { background: none; box-shadow: none; border-top: 0; padding: 0; margin: 0 0 0.4rem; max-width: none; font-size: var(--step0); break-inside: avoid; }
+html[data-print] .step .tag { display: inline; margin: 0 0.4rem 0 0; color: var(--ink-2); }
+html[data-print] .step p { display: inline; }
+html[data-print] .fade-in { animation: none; }
+html[data-print] .tri, html[data-print] .tri th, html[data-print] .tri td { font-size: 0.7rem; padding-block: 0.2rem; }
+html[data-print] .tbl-note { font-size: 0.65rem; }
+html[data-print] ol.refs { font-size: 0.6rem; line-height: 1.35; column-count: 2; column-gap: 0.3in; margin: 0; }
+html[data-print] ol.refs li { margin-bottom: 0.3rem; break-inside: avoid; }
+html[data-print] footer { padding-block: 0.4rem 0; margin-top: 0.4rem; font-size: 0.72rem; gap: 0.3rem; }
+.key-line { display: inline-block; width: 18px; border-top: 1.5px dashed var(--ink-2); vertical-align: middle; }
+html[data-print] #money-fig { display: none; } /* bar chart left out of the PDF to keep it short; the money text stays */

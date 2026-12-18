@@ -183,6 +183,10 @@ Done: Step 0 (checks/ledger/tracer/spotcheck helpers + tests), Step 1 (manifest,
 - Keep public files free of internal history; record decisions here instead.
 - Article published on GitHub Pages: https://rushikeshay.github.io/hr1-cook-il/ (docs/index.html, written by 07b on
   every build; commit + push to update). The claude.ai artifact is now only a private preview.
+- Static PDF (2026-12-17): `07c_story_pdf.py` -> output/story/hr1_cook_county_static.pdf (9 pages, cap < 10 checked).
+  Never edits the article: copies preview.html to print.html, adds story/print.css + anchored script patches
+  (each anchor must match once, else the step fails), prints with headless Chrome/Edge (CHROME=... to override).
+  One state per chart; people grid + maps as side-by-side pairs; money bar chart left out of the PDF (user decision).
 
 ## Round 4 (2026-11-04)
 - Money section: each paragraph = who pays -> number -> method/source -> range; chart subtitle says what left/middle/right
